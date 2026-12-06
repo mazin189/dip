@@ -38,8 +38,7 @@ core/
 gui/
   app.py                   # CustomTkinter app state, file actions, processing dispatch
   components/              # Sidebar, three-panel image viewer, histogram view
-results/                   # Generated technique outputs, comparisons and report data
-docs/final_report.md        # Project report
+final_report.md        # Project report
 ```
 
 ## Experiments and report
