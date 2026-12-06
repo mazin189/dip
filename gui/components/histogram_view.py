@@ -39,7 +39,6 @@ class HistogramView(ctk.CTkFrame):
             spine.set_color('#334155')
 
     def update_histograms(self, histograms):
-        """Draw precomputed histograms; counting is done by the worker thread."""
         if histograms is None:
             return
         colors = ("#22d3ee", "#a78bfa", "#34d399")

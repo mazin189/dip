@@ -1,4 +1,3 @@
-"""Luminance histogram and equalization helpers."""
 import cv2
 import numpy as np
 

@@ -1,4 +1,3 @@
-"""Frequency-domain enhancement filters for grayscale or RGB uint8 images."""
 import cv2
 import numpy as np
 from .fft_utils import fft2_centered, frequency_grid, ifft2_centered, normalize_uint8, scale_radius
@@ -28,17 +27,14 @@ def _channelwise(image, transfer, normalize=True):
 
 
 def low_pass(image, radius=0.18, filter_type="gaussian"):
-    """Ideal or Gaussian LPF; radius is a fraction of the maximum frequency radius."""
     return _channelwise(image, lambda shape: _mask(shape, filter_type, radius), normalize=False)
 
 
 def high_pass(image, radius=0.12, filter_type="gaussian"):
-    """Complementary ideal or Gaussian HPF."""
     return _channelwise(image, lambda shape: 1.0 - _mask(shape, filter_type, radius))
 
 
 def band_pass(image, inner_radius=0.08, outer_radius=0.3, filter_type="gaussian"):
-    """Preserve a configurable annulus in the centered frequency plane."""
     inner_radius = min(float(inner_radius), float(outer_radius))
     outer_radius = max(float(inner_radius), float(outer_radius))
 

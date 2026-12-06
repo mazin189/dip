@@ -1,4 +1,3 @@
-"""CustomTkinter application; worker jobs never access Tk widgets."""
 import os
 import queue
 import threading
@@ -19,7 +18,6 @@ from core.histogram import apply_histogram_equalization, spatial_histogram_equal
 
 
 def _decode_image(path):
-    """Decode and normalize an image without touching GUI state."""
     raw = np.fromfile(path, dtype=np.uint8)
     decoded = cv2.imdecode(raw, cv2.IMREAD_UNCHANGED)
     if decoded is None or decoded.size == 0:
@@ -61,8 +59,6 @@ def _load_image_job(path):
 
 
 def _sigma_for(radius):
-    # Approximate spatial Gaussian scale for exp(-D²/2D0²), with radius as
-    # a fraction of the maximum centered frequency radius.
     return max(0.5, 1.0 / (2.0 * np.pi * max(float(radius), 1e-3) / np.sqrt(2.0)))
 
 
@@ -133,7 +129,6 @@ class App(ctk.CTk):
         self.hist.clear()
 
     def _begin_job(self, kind, revision, runner, status_text):
-        """Run a pure callable in one worker; all widget updates use the poller."""
         job = (kind, revision, runner, status_text)
         if self._worker_busy:
             self._pending_job = job

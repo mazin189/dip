@@ -1,9 +1,7 @@
-"""Shared helpers for centered two-dimensional Fourier transforms."""
 import numpy as np
 
 
 def frequency_grid(shape):
-    """Return centered distance-from-DC grid in pixels and its maximum radius."""
     rows, cols = shape[:2]
     y, x = np.ogrid[:rows, :cols]
     distance = np.sqrt((y - rows // 2) ** 2 + (x - cols // 2) ** 2)
@@ -19,7 +17,6 @@ def ifft2_centered(spectrum):
 
 
 def scale_radius(radius, shape):
-    """Interpret GUI radii as fractions of the maximum centered radius."""
     _, maximum = frequency_grid(shape)
     return max(0.0, min(float(radius), 1.0)) * maximum
 

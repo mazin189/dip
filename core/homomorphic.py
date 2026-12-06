@@ -1,11 +1,9 @@
-"""Homomorphic filtering using a high-frequency emphasis transfer function."""
 import numpy as np
 import cv2
 from .fft_utils import fft2_centered, frequency_grid, ifft2_centered, normalize_uint8
 
 
 def homomorphic_filter(image, gamma_low=0.6, gamma_high=1.8, cutoff=0.12, sharpness=1.0):
-    """Apply H(u,v)=(γH-γL)(1-exp(-c D²/D0²))+γL to log intensity."""
     src = np.asarray(image)
     rgb = src.ndim == 3 and src.shape[2] >= 3
     if rgb:
@@ -26,7 +24,6 @@ def homomorphic_filter(image, gamma_low=0.6, gamma_high=1.8, cutoff=0.12, sharpn
 
 
 def spatial_homomorphic_approximation(image, gamma_low=0.6, gamma_high=1.8, sigma=12.0):
-    """Local log-domain illumination/detail adjustment; an approximate reference."""
     src = np.asarray(image)
     is_rgb = src.ndim == 3 and src.shape[2] >= 3
     if is_rgb:
